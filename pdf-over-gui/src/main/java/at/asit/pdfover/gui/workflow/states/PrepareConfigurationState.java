@@ -81,6 +81,7 @@ public class PrepareConfigurationState extends State {
 		this.handler.addCLIArgument(EmblemArgument.class);
 		this.handler.addCLIArgument(AutomaticPositioningArgument.class);
 		this.handler.addCLIArgument(SkipFinishArgument.class);
+		this.handler.addCLIArgument(UsePlaceholderArgument.class);
 		// adding config file argument to this handler so it appears in help
 		this.handler.addCLIArgument(ConfigFileArgument.class);
 		this.handler.addCLIArgument(InvisibleProfile.class);

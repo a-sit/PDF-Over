@@ -863,6 +863,14 @@ public class ConfigurationManager {
 		this.configurationOverlay.skipFinish = skipFinish;
 	}
 
+	public boolean getUsePlaceholderWithoutAsking() {
+		return this.configurationOverlay.usePlaceholderWithoutAsking;
+	}
+
+	public void setUsePlaceholderWithoutAskingOverlay(boolean usePlaceholderWithoutAsking) {
+		this.configurationOverlay.usePlaceholderWithoutAsking = usePlaceholderWithoutAsking;
+	}
+
 	public boolean getUseSignatureFields() {
 		return this.configuration.getUseSignatureFields();
 	}

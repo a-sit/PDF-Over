@@ -38,6 +38,8 @@ Command line arguments:
         Enables automatic signature positioning
 -s:
         Enables skipping of the "Finish" dialog (if successfully saved)
+-ph:
+        Uses a signature placeholder found in the document (QR code marker or signature field) without asking (if placeholder usage is enabled in the settings)
 -c:
         Defines which configuration file to use. Example: -c <config file>
 -v:
