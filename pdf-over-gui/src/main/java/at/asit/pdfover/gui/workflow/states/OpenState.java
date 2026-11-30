@@ -131,7 +131,9 @@ public class OpenState extends State {
 				// - scan for placeholders
 				boolean useSignatureFields = config.getUseSignatureFields();
 				boolean useMarker = config.getUseMarker();
-				log.debug("Placeholder usage enabled. Signature fields: {}, QR Markers: {}", useSignatureFields, useMarker);
+				// -ph: use a found placeholder as if the user answered "yes"
+				boolean useWithoutAsking = config.getUsePlaceholderWithoutAsking();
+				log.debug("Placeholder usage enabled. Signature fields: {}, QR Markers: {}, without asking: {}", useSignatureFields, useMarker, useWithoutAsking);
 				//first check the signature fields placeholder
 				if (useSignatureFields) {
 
@@ -140,15 +142,10 @@ public class OpenState extends State {
 					if (fields.size() > 0) {
 						while (true)
 						{
-							// create a dialog with ok and cancel buttons and a question
-							// icon
-							MessageBox dialog = new MessageBox(getStateMachine().getMainShell(),
-									SWT.ICON_QUESTION | SWT.YES | SWT.NO | SWT.CANCEL);
-							SWTUtils.setLocalizedText(dialog, "dataSourceSelection.usePlaceholderTitle");
-							dialog.setMessage(Messages.getString("dataSourceSelection.usePlaceholderText"));
-
 							// open dialog and await user selection
-							int result = dialog.open();
+							int result = useWithoutAsking ? SWT.YES : askToUsePlaceholder();
+							// if the field selection below is cancelled, ask as usual
+							useWithoutAsking = false;
 							if (result == SWT.YES) {
 
 								if (fields.size() == 1) {
@@ -187,14 +184,8 @@ public class OpenState extends State {
 
 					if (null != signaturePlaceholderData) {
 
-						// create a dialog with ok and cancel buttons and a question icon
-						MessageBox dialog = new MessageBox(getStateMachine().getMainShell(),
-								SWT.ICON_QUESTION | SWT.YES | SWT.NO | SWT.CANCEL);
-						SWTUtils.setLocalizedText(dialog, "dataSourceSelection.usePlaceholderTitle");
-						dialog.setMessage(Messages.getString("dataSourceSelection.usePlaceholderText"));
-
 						// open dialog and await user selection
-						int result = dialog.open();
+						int result = useWithoutAsking ? SWT.YES : askToUsePlaceholder();
 						if (result == SWT.YES) {
 
 							// if the user chooses to use the signature placeholder
@@ -230,6 +221,19 @@ public class OpenState extends State {
 		}
 
 		this.setNextState(new PositioningState(getStateMachine()));
+	}
+
+	/**
+	 * Asks whether to use the signature placeholder found in the document
+	 * @return SWT.YES, SWT.NO or SWT.CANCEL
+	 */
+	private int askToUsePlaceholder() {
+		// create a dialog with ok and cancel buttons and a question icon
+		MessageBox dialog = new MessageBox(getStateMachine().getMainShell(),
+				SWT.ICON_QUESTION | SWT.YES | SWT.NO | SWT.CANCEL);
+		SWTUtils.setLocalizedText(dialog, "dataSourceSelection.usePlaceholderTitle");
+		dialog.setMessage(Messages.getString("dataSourceSelection.usePlaceholderText"));
+		return dialog.open();
 	}
 
 	/**

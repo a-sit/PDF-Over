@@ -151,6 +151,9 @@ public class ConfigurationDataInMemory {
 	/** Whether to skip the output state */
 	public boolean skipFinish = false;
 
+	/** Whether to use a found signature placeholder without asking */
+	public boolean usePlaceholderWithoutAsking = false;
+
 	/** Whether to use an existing signature marker. */
 	protected boolean useMarker = false;
 	public boolean getUseMarker() { return this.useMarker; }
