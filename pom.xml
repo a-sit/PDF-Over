@@ -112,8 +112,8 @@
 		<java.version>21</java.version>
 		<maven.compiler.release>21</maven.compiler.release>
 		<pdfover-build.root-dir>${project.basedir}</pdfover-build.root-dir>
-		<pdfbox.version>3.0.6</pdfbox.version>
-		<swt.version>3.134.0</swt.version>
+		<pdfbox.version>3.0.8</pdfbox.version>
+		<swt.version>3.136.0</swt.version>
 	</properties>
 
 	<reporting>
@@ -121,7 +121,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-project-info-reports-plugin</artifactId>
-				<version>2.1.2</version>
+				<version>2.9</version>
 				<configuration>
 					<dependencyDetailsEnabled>true</dependencyDetailsEnabled>
 					<dependencyLocationsEnabled>false</dependencyLocationsEnabled>
@@ -141,7 +141,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
-				<version>3.0.1</version>
+				<version>3.12.0</version>
 				<configuration>
 				</configuration>
 			</plugin>
@@ -154,7 +154,7 @@
 				<plugin>
 					<artifactId>maven-compiler-plugin</artifactId>
 					<groupId>org.apache.maven.plugins</groupId>
-					<version>3.10.1</version>
+					<version>3.16.0</version>
 					<configuration>
 						<verbose>true</verbose>
 						<showWarnings>true</showWarnings>
@@ -166,7 +166,7 @@
 				</plugin>
 				<plugin>
 					<artifactId>maven-release-plugin</artifactId>
-					<version>3.1.1</version>
+					<version>3.3.1</version>
 					<configuration>
 						<preparationGoals>initialize</preparationGoals>
 						<autoVersionSubmodules>true</autoVersionSubmodules>
@@ -175,7 +175,7 @@
 						<dependency>
 							<groupId>org.apache.maven.scm</groupId>
 							<artifactId>maven-scm-provider-gitexe</artifactId>
-							<version>1.8.1</version>
+							<version>1.13.0</version>
 						</dependency>
 					</dependencies>
 				</plugin>
@@ -185,7 +185,7 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-release-plugin</artifactId>
-				<version>2.5.2</version>
+				<version>2.5.3</version>
 			</plugin>
 		</plugins>
 	</build>
@@ -193,14 +193,19 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
+				<groupId>org.slf4j</groupId>
+				<artifactId>slf4j-api</artifactId>
+				<version>2.0.20</version>
+			</dependency>
+			<dependency>
 				<groupId>ch.qos.logback</groupId>
 				<artifactId>logback-classic</artifactId>
-				<version>1.5.18</version>
+				<version>1.6.10</version>
 			</dependency>
 			<dependency>
 				<groupId>commons-codec</groupId>
 				<artifactId>commons-codec</artifactId>
-				<version>1.15</version>
+				<version>1.23.0</version>
 			</dependency>
 <!--			<dependency>
   				<groupId>org.apache.httpcomponents</groupId>
@@ -210,7 +215,7 @@
 			<dependency>
 				<groupId>org.apache.httpcomponents.client5</groupId>
 				<artifactId>httpclient5</artifactId>
-				<version>5.5.1</version>
+				<version>5.7</version>
 			</dependency>
 			<dependency>
 				<groupId>commons-httpclient</groupId>
@@ -220,7 +225,7 @@
 			<dependency>
 				<groupId>commons-io</groupId>
 				<artifactId>commons-io</artifactId>
-				<version>2.18.0</version>
+				<version>2.22.0</version>
 			</dependency>
 			<dependency>
 				<groupId>commons-lang</groupId>
@@ -230,7 +235,7 @@
 			<dependency>
 				<groupId>com.drewnoakes</groupId>
 				<artifactId>metadata-extractor</artifactId>
-				<version>2.18.0</version>
+				<version>2.22.0</version>
 			</dependency>
 			<dependency>
 				<groupId>com.google.code.findbugs</groupId>
@@ -255,7 +260,7 @@
 			<dependency>
 				<groupId>org.junit.jupiter</groupId>
 				<artifactId>junit-jupiter-engine</artifactId>
-				<version>5.9.0</version>
+				<version>5.14.5</version>
 				<scope>test</scope>
 			</dependency>
 		</dependencies>
