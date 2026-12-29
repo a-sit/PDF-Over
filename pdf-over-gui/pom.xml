@@ -23,7 +23,7 @@
 		<dependency>
 			<groupId>ch.qos.logback</groupId>
 			<artifactId>logback-classic</artifactId>
-			<version>1.5.18</version>
+			<version>1.6.10</version>
 		</dependency>
 		<dependency>
 			<groupId>at.a-sit</groupId>
@@ -45,17 +45,17 @@
 		<dependency>
 		  <groupId>com.google.code.gson</groupId>
 		  <artifactId>gson</artifactId>
-		  <version>2.12.1</version>
+		  <version>2.15.0</version>
 		</dependency>
 		<dependency>
 			<groupId>org.json</groupId>
 			<artifactId>json</artifactId>
-			<version>20250107</version>
+			<version>20261213</version>
 		</dependency>
 		<dependency>
 			<groupId>org.jsoup</groupId>
 			<artifactId>jsoup</artifactId>
-			<version>1.19.1</version>
+			<version>1.24.1</version>
 		</dependency>
 		<dependency>
 			<groupId>commons-configuration</groupId>
@@ -81,7 +81,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.36</version>
+			<version>1.18.48</version>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>
@@ -95,7 +95,7 @@
 			<dependency>
 				<groupId>org.apache.commons</groupId>
 				<artifactId>commons-collections4</artifactId>
-				<version>4.4</version>
+				<version>4.6.0</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
@@ -134,7 +134,7 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-clean-plugin</artifactId>
-				<version>3.2.0</version>
+				<version>3.5.0</version>
 				<executions>
 					<execution>
 						<id>auto-clean</id>
@@ -155,7 +155,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jar-plugin</artifactId>
-				<version>2.2</version>
+				<version>2.6</version>
 				<configuration>
 					<descriptorRefs>
 						<descriptorRef>jar</descriptorRef>
@@ -219,7 +219,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-jarsigner-plugin</artifactId>
-				<version>1.2</version>
+				<version>1.4</version>
 				<executions>
 					<execution>
 						<id>sign</id>
@@ -265,7 +265,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>exec-maven-plugin</artifactId>
-				<version>1.2.1</version>
+				<version>1.6.0</version>
 				<executions>
 					<execution>
 						<id>add-manifest-to-izpack</id>
@@ -289,7 +289,7 @@
 			<plugin>
 				<groupId>org.codehaus.mojo</groupId>
 				<artifactId>build-helper-maven-plugin</artifactId>
-				<version>3.3.0</version>
+				<version>3.6.1</version>
 				<executions>
 					<execution>
 						<phase>package</phase>
@@ -306,7 +306,7 @@
 			</plugin>
 			<plugin>
 				<artifactId>maven-resources-plugin</artifactId>
-				<version>2.4.2</version>
+				<version>2.7</version>
 				<executions>
 					<execution>
 						<id>copy-resources</id>
@@ -374,7 +374,7 @@
 			<plugin>
 				<groupId>com.akathist.maven.plugins.launch4j</groupId>
 				<artifactId>launch4j-maven-plugin</artifactId>
-				<version>2.1.1</version>
+				<version>2.7.0</version>
 				<executions>
 					<execution>
 						<id>l4j-gui</id>
@@ -492,7 +492,7 @@
 				<plugins>
 					<plugin>
 						<artifactId>maven-resources-plugin</artifactId>
-						<version>2.4.2</version>
+						<version>2.7</version>
 						<executions>
 							<execution>
 								<id>copy-izpack-resources</id>
@@ -542,7 +542,7 @@
 					<plugin>
 						<groupId>org.codehaus.izpack</groupId>
 						<artifactId>izpack-maven-plugin</artifactId>
-						<version>5.2.4</version>
+						<version>5.2.7</version>
 						<configuration>
 							<baseDir>${pdfover-build.staging-dir}</baseDir>
 							<installFile>${pdfover-build.staging-dir}/install.xml</installFile>
@@ -563,7 +563,7 @@
 					</plugin>
 					<plugin>
 						<artifactId>exec-maven-plugin</artifactId>
-						<version>1.2.1</version>
+						<version>1.6.0</version>
 						<executions>
 							<execution>
 								<id>add-manifest-to-izpack</id>
@@ -596,7 +596,7 @@
 				<plugins>
 					<plugin>
 						<artifactId>maven-resources-plugin</artifactId>
-						<version>2.4.2</version>
+						<version>2.7</version>
 						<executions>
 							<execution>
 								<id>copy-windows-resources</id>
@@ -623,7 +623,7 @@
 					<plugin>
 						<groupId>com.akathist.maven.plugins.launch4j</groupId>
 						<artifactId>launch4j-maven-plugin</artifactId>
-						<version>2.1.1</version>
+						<version>2.7.0</version>
 						<executions>
 							<execution>
 								<id>l4j-gui</id>
@@ -665,7 +665,7 @@
 				<plugins>
 					<plugin>
 						<artifactId>maven-resources-plugin</artifactId>
-						<version>2.4.2</version>
+						<version>2.7</version>
 						<executions>
 							<execution>
 								<id>copy-mac-resources</id>
@@ -699,7 +699,7 @@
 				<plugins>
 					<plugin>
 						<artifactId>maven-resources-plugin</artifactId>
-						<version>2.4.2</version>
+						<version>2.7</version>
 						<executions>
 							<execution>
 								<id>copy-mac-resources</id>
@@ -734,7 +734,7 @@
 					<plugin> <!-- disable izpack jar -->
 						<groupId>org.codehaus.izpack</groupId>
 						<artifactId>izpack-maven-plugin</artifactId>
-						<version>5.1.3</version>
+						<version>5.2.7</version>
 						<executions>
 							<execution>
 								<id>standard-installer</id>
@@ -744,7 +744,7 @@
 					</plugin>
 					<plugin> <!-- disable izpack resources -->
 						<artifactId>maven-resources-plugin</artifactId>
-						<version>2.4.2</version>
+						<version>2.7</version>
 						<executions>
 							<execution>
 								<id>copy-izpack-resources</id>
@@ -789,7 +789,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-jarsigner-plugin</artifactId>
-						<version>1.2</version>
+						<version>1.4</version>
 						<configuration>
 							<keystore>NONE</keystore>
 							<storetype>PKCS11</storetype>
